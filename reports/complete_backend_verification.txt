@@ -1,0 +1,26 @@
+COMPLETE BACKEND CLI & API INTEGRATION VERIFICATION REPORT
+Generated: 2026-12-13T18:29:34.327156+00:00
+Python: 3.12.2 (D:\Data_pipeline_failure\.venv\Scripts\python.exe)
+
+=== DATABASES (READ-ONLY) ===
+Production runs=8 records=1045843
+Experiment runs=402 records=17854 forecast_history_table=True
+
+=== PAGE ASSESSMENTS ===
+  Pipeline Health                 : PASS
+  Failure Investigation           : PASS
+  Reliability Forecast            : PASS
+  Impact Analysis & AI Insights   : PASS
+  Dataset Isolation               : PASS
+
+=== DATASET ISOLATION ===
+  Checks passed: 7/7
+
+=== AUTOMATED TESTS ===
+  103 passed, 25 warnings in 7.80s
+
+=== PER-DATASET FORECAST SUMMARY ===
+  canonical_hospital_directory: status=ALREADY_BREACHED horizon=ALREADY_BREACHED rel=89.96% cal=AVAILABLE prov=EXPERIMENT_BASED_ESTIMATE hist_count=0
+  canonical_aadhar: status=FORECASTED horizon=POSSIBLE_BREACH_WITHIN_HORIZON rel=90.0% cal=AVAILABLE prov=EXPERIMENT_BASED_ESTIMATE hist_count=0
+  canonical_aadhar_demographic: status=ALREADY_BREACHED horizon=ALREADY_BREACHED rel=90.0% cal=AVAILABLE prov=EXPERIMENT_BASED_ESTIMATE hist_count=0
+  commodity_stock_canonical: status=FORECASTED horizon=POSSIBLE_BREACH_WITHIN_HORIZON rel=90.0% cal=AVAILABLE prov=EXPERIMENT_BASED_ESTIMATE hist_count=0

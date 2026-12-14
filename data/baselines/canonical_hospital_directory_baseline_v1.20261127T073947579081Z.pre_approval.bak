@@ -1,0 +1,131 @@
+{
+    "dataset_name": "canonical_hospital_directory",
+    "schema_version": "1.0.0",
+    "baseline_type": "STATIC_REFERENCE",
+    "baseline_method": "VERIFIED_RAW_SOURCE_PROFILE",
+    "expected_records": 30273,
+    "field_count": 15,
+    "null_rates_pct": {
+        "record_id": 0.0,
+        "source_system": 0.0,
+        "entity_type": 0.0,
+        "entity_name": 0.0,
+        "state": 0.0,
+        "district": 0.003303,
+        "subdistrict": 0.0,
+        "category": 0.0,
+        "care_type": 0.0,
+        "coordinates": 63.825851,
+        "pincode": 0.003303,
+        "beds": 0.00991,
+        "doctors": 2.441119,
+        "emergency_service": 2.441119,
+        "schema_version": 0.0
+    },
+    "unique_counts": {
+        "state": {
+            "unique_count": 36
+        },
+        "district": {
+            "unique_count": 577
+        },
+        "category": {
+            "unique_count": 3
+        },
+        "care_type": {
+            "unique_count": 14
+        }
+    },
+    "numeric_stats": {
+        "record_id": {
+            "count": 30273,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1.0,
+            "max": 32048.0,
+            "mean": 16726.129323,
+            "std": 9037.609592
+        },
+        "pincode": {
+            "count": 30267,
+            "null_count": 1,
+            "invalid_count": 5,
+            "min": 0.0,
+            "max": 5000082.0,
+            "mean": 442778.791489,
+            "std": 201099.260595
+        },
+        "beds": {
+            "count": 30264,
+            "null_count": 3,
+            "invalid_count": 6,
+            "min": 0.0,
+            "max": 9686825522.0,
+            "mean": 632299.334424,
+            "std": 77783924.072378
+        },
+        "doctors": {
+            "count": 29534,
+            "null_count": 739,
+            "invalid_count": 0,
+            "min": 0.0,
+            "max": 11.0,
+            "mean": 0.000372,
+            "std": 0.064007
+        }
+    },
+    "date_stats": {},
+    "identifier_stats": {
+        "field": "record_id",
+        "unique_count": 30273,
+        "duplicate_count": 0,
+        "null_count": 0
+    },
+    "source_file": "hospital_directory.csv",
+    "source_path": "D:\\fyp_dataset\\hospital_directory.csv",
+    "generated_at": "2026-11-27T04:30:57.324486+00:00",
+    "mapping_audit": {
+        "total_input_records": 30273,
+        "total_mapped_fields": 363276,
+        "unmapped_field_frequency": {
+            "Location": 30273,
+            "Discipline_Systems_of_Medicine": 30273,
+            "Address_Original_First_Line": 30273,
+            "Telephone": 30273,
+            "Mobile_Number": 30273,
+            "Emergency_Num": 30273,
+            "Ambulance_Phone_No": 30273,
+            "Bloodbank_Phone_No": 30273,
+            "Foreign_pcare": 30273,
+            "Tollfree": 30273,
+            "Helpline": 30273,
+            "Hospital_Fax": 30273,
+            "Hospital_Primary_Email_Id": 30273,
+            "Hospital_Secondary_Email_Id": 30273,
+            "Website": 30273,
+            "Specialties": 30273,
+            "Facilities": 30273,
+            "Accreditation": 30273,
+            "Hospital_Regis_Number": 30273,
+            "Registeration_Number_Scan": 30273,
+            "Nodal_Person_Info": 30273,
+            "Nodal_Person_Tele": 30273,
+            "Nodal_Person_Email_Id": 30273,
+            "Town": 30273,
+            "Subtown": 30273,
+            "Village": 30273,
+            "Establised_Year": 30273,
+            "Ayush": 30273,
+            "Miscellaneous_Facilities": 30273,
+            "Num_Mediconsultant_or_Expert": 30273,
+            "Number_Private_Wards": 30273,
+            "Num_Bed_for_Eco_Weaker_Sec": 30273,
+            "Empanelment_or_Collaboration_with": 30273,
+            "Tariff_Range": 30273,
+            "State_ID": 30273,
+            "District_ID": 30273
+        }
+    },
+    "baseline_version": "1.0.0",
+    "approval_status": "PENDING_REVIEW"
+}

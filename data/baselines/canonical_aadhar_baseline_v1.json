@@ -1,0 +1,116 @@
+{
+  "dataset_name": "canonical_aadhar",
+  "schema_version": "1.0.0",
+  "baseline_type": "STATIC_REFERENCE",
+  "baseline_method": "VERIFIED_RAW_SOURCE_PROFILE",
+  "expected_records": 500000,
+  "field_count": 12,
+  "null_rates_pct": {
+    "source_system": 0.0,
+    "entity_type": 0.0,
+    "schema_version": 0.0,
+    "source_row_number": 0.0,
+    "date": 0.0,
+    "state": 0.0,
+    "district": 0.0,
+    "pincode": 0.0,
+    "enrolment_age_0_5": 0.0,
+    "enrolment_age_5_17": 0.0,
+    "enrolment_age_18_plus": 0.0,
+    "total_enrolments": 0.0
+  },
+  "unique_counts": {
+    "state": {
+      "unique_count": 54
+    },
+    "district": {
+      "unique_count": 971
+    },
+    "pincode": {
+      "unique_count": 19302
+    }
+  },
+  "numeric_stats": {
+    "source_row_number": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 1.0,
+      "max": 500000.0,
+      "mean": 250000.5,
+      "std": 144337.567296
+    },
+    "pincode": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 100000.0,
+      "max": 855456.0,
+      "mean": 519204.051054,
+      "std": 206793.115291
+    },
+    "enrolment_age_0_5": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 0.0,
+      "max": 2688.0,
+      "mean": 4.040812,
+      "std": 24.417896
+    },
+    "enrolment_age_5_17": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 0.0,
+      "max": 1812.0,
+      "mean": 2.315682,
+      "std": 20.191176
+    },
+    "enrolment_age_18_plus": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 0.0,
+      "max": 855.0,
+      "mean": 0.245558,
+      "std": 4.438552
+    },
+    "total_enrolments": {
+      "count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": 1.0,
+      "max": 3965.0,
+      "mean": 6.602052,
+      "std": 44.310195
+    }
+  },
+  "date_stats": {
+    "date": {
+      "valid_count": 500000,
+      "null_count": 0,
+      "invalid_count": 0,
+      "min": "2025-03-02",
+      "max": "2025-10-26"
+    }
+  },
+  "identifier_stats": {
+    "field": "source_row_number",
+    "unique_count": 500000,
+    "duplicate_count": 0,
+    "null_count": 0
+  },
+  "source_file": "api_data_aadhar_enrolment_0_500000.csv",
+  "source_path": "D:\\fyp_dataset\\api_data_aadhar_enrolment_0_500000.csv",
+  "generated_at": "2026-11-27T04:31:50.633730+00:00",
+  "mapping_audit": {
+    "total_input_records": 500000,
+    "total_mapped_fields": 4000000,
+    "unmapped_field_frequency": {}
+  },
+  "baseline_version": "1.0.0",
+  "approval_status": "APPROVED",
+  "approved_at": "2026-11-27T07:38:54.125243+00:00",
+  "approved_by": "Project Team"
+}

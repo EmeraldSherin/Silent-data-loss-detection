@@ -1,0 +1,553 @@
+{
+  "generated_at": "2026-12-13T18:29:34.327156+00:00",
+  "project_root": "D:\\Data_pipeline_failure",
+  "environment": {
+    "python_version": "3.12.2",
+    "executable": "D:\\Data_pipeline_failure\\.venv\\Scripts\\python.exe",
+    "dependencies": {
+      "fastapi": "0.148.0",
+      "uvicorn": "0.54.0",
+      "pandas": "3.0.6",
+      "pydantic": "2.14.1",
+      "statsmodels": "0.14.6",
+      "sklearn": "1.9.1",
+      "httpx": "0.28.1",
+      "pytest": "9.1.1"
+    },
+    "test_files_count": 19,
+    "test_files": [
+      "test_anomaly_detector.py",
+      "test_backend_api.py",
+      "test_baseline_generator.py",
+      "test_cli.py",
+      "test_controlled_failure_scenarios.py",
+      "test_dashboard.py",
+      "test_database_isolation.py",
+      "test_dataset_connectors.py",
+      "test_destination_and_transfer.py",
+      "test_failure_analysis.py",
+      "test_failure_injection_and_reconciliation.py",
+      "test_forecasting.py",
+      "test_frontend_and_dashboard.py",
+      "test_interoperability.py",
+      "test_lineage.py",
+      "test_raw_source_connectors.py",
+      "test_schema_mapping_and_validation.py",
+      "test_stage_quality_tracker.py",
+      "test_volume_completeness.py"
+    ]
+  },
+  "databases": {
+    "production": {
+      "exists": true,
+      "path": "D:\\Data_pipeline_failure\\data\\destination_lakehouse.db",
+      "tables": [
+        "dataset_record_stage_ledger",
+        "destination_hospitals",
+        "destination_records",
+        "pipeline_runs",
+        "quality_profiles",
+        "quarantined_records",
+        "reconciliation_ledger",
+        "record_stage_ledger",
+        "transfer_manifests"
+      ],
+      "table_counts": {
+        "dataset_record_stage_ledger": 12550146,
+        "destination_hospitals": 0,
+        "destination_records": 1045843,
+        "pipeline_runs": 8,
+        "quality_profiles": 8,
+        "quarantined_records": 10,
+        "reconciliation_ledger": 8,
+        "record_stage_ledger": 0,
+        "transfer_manifests": 8
+      },
+      "runs_by_dataset": {
+        "aadhaar_demographic": 2,
+        "aadhaar_enrolment": 2,
+        "canonical_hospital_directory": 2,
+        "commodity_stock": 2
+      },
+      "destination_records_by_dataset": {
+        "aadhaar_demographic": 500000,
+        "aadhaar_enrolment": 500000,
+        "canonical_hospital_directory": 30268,
+        "commodity_stock": 15575
+      },
+      "has_forecast_history_table": false
+    },
+    "experiment": {
+      "exists": true,
+      "path": "D:\\Data_pipeline_failure\\data\\experiment_lakehouse.db",
+      "tables": [
+        "dataset_record_stage_ledger",
+        "destination_hospitals",
+        "destination_records",
+        "forecast_history",
+        "pipeline_runs",
+        "quality_profiles",
+        "quarantined_records",
+        "reconciliation_ledger",
+        "record_stage_ledger",
+        "transfer_manifests"
+      ],
+      "table_counts": {
+        "dataset_record_stage_ledger": 7613691,
+        "destination_hospitals": 0,
+        "destination_records": 17854,
+        "forecast_history": 0,
+        "pipeline_runs": 402,
+        "quality_profiles": 402,
+        "quarantined_records": 11337,
+        "reconciliation_ledger": 402,
+        "record_stage_ledger": 0,
+        "transfer_manifests": 402
+      },
+      "runs_by_dataset": {
+        "canonical_aadhar": 100,
+        "canonical_aadhar_demographic": 100,
+        "canonical_hospital_directory": 102,
+        "commodity_stock_canonical": 100
+      },
+      "destination_records_by_dataset": {
+        "canonical_aadhar": 4485,
+        "canonical_aadhar_demographic": 4495,
+        "canonical_hospital_directory": 4398,
+        "commodity_stock_canonical": 4476
+      },
+      "has_forecast_history_table": true
+    }
+  },
+  "global_checks": {
+    "health": {
+      "status": "healthy",
+      "version": "2.0.0",
+      "service": "GovData Observability API",
+      "timestamp": "2026-12-13T18:30:15.772446+00:00",
+      "database_file": "D:\\Data_pipeline_failure\\data\\experiment_lakehouse.db",
+      "is_test_database": true
+    },
+    "datasets": {
+      "endpoint": "/api/datasets",
+      "status_code": 200,
+      "ok": true,
+      "body": {
+        "datasets": [
+          {
+            "dataset_name": "canonical_hospital_directory",
+            "display_name": "Hospital Directory",
+            "source_file": "canonical_hospital_directory.csv",
+            "source_system": "HOSPITAL_DIRECTORY",
+            "identifier_field": "source_record_id",
+            "canonical_identifier_field": "record_id",
+            "documented_expected_records": 30273,
+            "canonical_fields": [
+              "record_id",
+              "source_system",
+              "entity_type",
+              "schema_version",
+              "entity_name",
+              "state",
+              "district",
+              "subdistrict",
+              "coordinates",
+              "pincode",
+              "category",
+              "care_type",
+              "beds",
+              "doctors",
+              "emergency_service"
+            ],
+            "configured_consumers_count": 5,
+            "consumer_configuration_status": "CONFIGURED",
+            "consumer_configuration_note": "Five configured hospital directory downstream consumers modeled."
+          },
+          {
+            "dataset_name": "canonical_aadhar",
+            "display_name": "Aadhaar Enrolment",
+            "source_file": "canonical_aadhar.csv",
+            "source_system": "UIDAI_API",
+            "identifier_field": "source_row_number",
+            "canonical_identifier_field": "source_row_number",
+            "documented_expected_records": 500000,
+            "canonical_fields": [
+              "source_row_number",
+              "source_system",
+              "entity_type",
+              "schema_version",
+              "date",
+              "state",
+              "district",
+              "pincode",
+              "enrolment_age_0_5",
+              "enrolment_age_5_17",
+              "enrolment_age_18_plus",
+              "total_enrolments"
+            ],
+            "configured_consumers_count": 0,
+            "consumer_configuration_status": "UNCONFIGURED",
+            "consumer_configuration_note": "No downstream consumers are configured for canonical_aadhar; external consumer impact is unconfigured and must not be inferred from hospital systems."
+          },
+          {
+            "dataset_name": "canonical_aadhar_demographic",
+            "display_name": "Aadhaar Demographic",
+            "source_file": "canonical_aadhar_demographic.csv",
+            "source_system": "UIDAI_API",
+            "identifier_field": "source_row_number",
+            "canonical_identifier_field": "source_row_number",
+            "documented_expected_records": 500000,
+            "canonical_fields": [
+              "source_row_number",
+              "source_system",
+              "entity_type",
+              "schema_version",
+              "date",
+              "state",
+              "district",
+              "pincode",
+              "demographic_age_5_17",
+              "demographic_age_18_plus"
+            ],
+            "configured_consumers_count": 0,
+            "consumer_configuration_status": "UNCONFIGURED",
+            "consumer_configuration_note": "No downstream consumers are configured for canonical_aadhar_demographic; external consumer impact is unconfigured."
+          },
+          {
+            "dataset_name": "commodity_stock_canonical",
+            "display_name": "Commodity Stock",
+            "source_file": "commodity_stock_canonical.csv",
+            "source_system": "commodity_stock_csv",
+            "identifier_field": "source_record_id",
+            "canonical_identifier_field": "source_record_id",
+            "documented_expected_records": 15575,
+            "canonical_fields": [
+              "source_record_id",
+              "source_system",
+              "dataset_name",
+              "schema_version",
+              "entity_type",
+              "commodity_id",
+              "commodity_name",
+              "observation_date",
+              "day_of_month",
+              "month",
+              "year",
+              "region_name",
+              "region_label",
+              "district_name",
+              "district_code",
+              "total_stock",
+              "commodity_stock",
+              "stock"
+            ],
+            "configured_consumers_count": 0,
+            "consumer_configuration_status": "UNCONFIGURED",
+            "consumer_configuration_note": "No downstream consumers are configured for commodity_stock_canonical; external consumer impact is unconfigured."
+          }
+        ]
+      }
+    },
+    "summary": {
+      "endpoint": "/api/summary",
+      "status_code": 200,
+      "ok": true,
+      "body": {
+        "total_runs": 402,
+        "total_persisted": 1251790,
+        "avg_loss_rate_pct": 4.24,
+        "avg_dqi": 80.96,
+        "completed_runs": 402,
+        "failed_runs": 0
+      }
+    },
+    "isolated_forecast_persistence": {
+      "saved_id": "FC_canonical_aadhar_20261213_183025_633272",
+      "history_count": 1,
+      "passed": true
+    }
+  },
+  "per_dataset": {
+    "canonical_hospital_directory": {
+      "pipeline_health": {
+        "overview_ok": true,
+        "runs_ok": true,
+        "runs_returned": 102,
+        "run_detail_ok": true,
+        "stage_breakdown_ok": true,
+        "stage_names": [
+          "EXTRACTED",
+          "TRANSFORMED",
+          "VALIDATED",
+          "SENT",
+          "RECEIVED",
+          "PERSISTED",
+          "REJECTED"
+        ],
+        "quality_profiles_ok": true,
+        "quality_profiles_count": 5,
+        "latest_dqi": null
+      },
+      "failure_investigation": {
+        "anomalies_ok": true,
+        "anomaly_detail_ok": true,
+        "anomaly_evidence_ok": true,
+        "severity_ok": true,
+        "current_severity": "CRITICAL",
+        "root_cause_ok": true,
+        "primary_cause": "DESTINATION_PERSISTENCE_FAILURE",
+        "quarantine_ok": true,
+        "run_explanation_ok": true,
+        "explanation_generated_at": "2026-12-13T18:30:17.682068+00:00"
+      },
+      "reliability_forecast": {
+        "forecast_ok": true,
+        "status": "ALREADY_BREACHED",
+        "horizon_breach_status": "ALREADY_BREACHED",
+        "current_reliability_pct": 89.96,
+        "critical_reliability_threshold_pct": 90.0,
+        "winning_model": "N/A",
+        "uncertainty_rmse": null,
+        "calendar_estimate_status": "AVAILABLE",
+        "calendar_method": "OUTLIER_RESISTANT_MEDIAN",
+        "calendar_provenance": "EXPERIMENT_BASED_ESTIMATE",
+        "scheduling_reliability": "EXPERIMENT_CADENCE_ONLY",
+        "forecast_history_ok": true,
+        "forecast_history_count": 0
+      },
+      "impact_and_ai": {
+        "lineage_graph_ok": true,
+        "consumer_config_status": "CONFIGURED",
+        "trace_ok": true,
+        "lineage_impact_ok": true,
+        "explanations_latest_ok": true,
+        "provider_mode": "DETERMINISTIC_RULES",
+        "prevention_ok": true
+      }
+    },
+    "canonical_aadhar": {
+      "pipeline_health": {
+        "overview_ok": true,
+        "runs_ok": true,
+        "runs_returned": 100,
+        "run_detail_ok": true,
+        "stage_breakdown_ok": true,
+        "stage_names": [
+          "EXTRACTED",
+          "TRANSFORMED",
+          "VALIDATED",
+          "SENT",
+          "RECEIVED",
+          "PERSISTED"
+        ],
+        "quality_profiles_ok": true,
+        "quality_profiles_count": 5,
+        "latest_dqi": null
+      },
+      "failure_investigation": {
+        "anomalies_ok": true,
+        "anomaly_detail_ok": true,
+        "anomaly_evidence_ok": true,
+        "severity_ok": true,
+        "current_severity": "CRITICAL",
+        "root_cause_ok": true,
+        "primary_cause": "DESTINATION_PERSISTENCE_FAILURE",
+        "quarantine_ok": true,
+        "run_explanation_ok": true,
+        "explanation_generated_at": "2026-12-13T18:30:21.206216+00:00"
+      },
+      "reliability_forecast": {
+        "forecast_ok": true,
+        "status": "FORECASTED",
+        "horizon_breach_status": "POSSIBLE_BREACH_WITHIN_HORIZON",
+        "current_reliability_pct": 90.0,
+        "critical_reliability_threshold_pct": 90.0,
+        "winning_model": "LINEAR_BASELINE",
+        "uncertainty_rmse": 4.0775,
+        "calendar_estimate_status": "AVAILABLE",
+        "calendar_method": "OUTLIER_RESISTANT_MEDIAN",
+        "calendar_provenance": "EXPERIMENT_BASED_ESTIMATE",
+        "scheduling_reliability": "EXPERIMENT_CADENCE_ONLY",
+        "forecast_history_ok": true,
+        "forecast_history_count": 0
+      },
+      "impact_and_ai": {
+        "lineage_graph_ok": true,
+        "consumer_config_status": "UNCONFIGURED",
+        "trace_ok": true,
+        "lineage_impact_ok": true,
+        "explanations_latest_ok": true,
+        "provider_mode": "DETERMINISTIC_RULES",
+        "prevention_ok": true
+      }
+    },
+    "canonical_aadhar_demographic": {
+      "pipeline_health": {
+        "overview_ok": true,
+        "runs_ok": true,
+        "runs_returned": 100,
+        "run_detail_ok": true,
+        "stage_breakdown_ok": true,
+        "stage_names": [
+          "EXTRACTED",
+          "TRANSFORMED",
+          "VALIDATED",
+          "SENT",
+          "RECEIVED",
+          "PERSISTED"
+        ],
+        "quality_profiles_ok": true,
+        "quality_profiles_count": 5,
+        "latest_dqi": null
+      },
+      "failure_investigation": {
+        "anomalies_ok": true,
+        "anomaly_detail_ok": true,
+        "anomaly_evidence_ok": true,
+        "severity_ok": true,
+        "current_severity": "CRITICAL",
+        "root_cause_ok": true,
+        "primary_cause": "DESTINATION_PERSISTENCE_FAILURE",
+        "quarantine_ok": true,
+        "run_explanation_ok": true,
+        "explanation_generated_at": "2026-12-13T18:30:23.260440+00:00"
+      },
+      "reliability_forecast": {
+        "forecast_ok": true,
+        "status": "ALREADY_BREACHED",
+        "horizon_breach_status": "ALREADY_BREACHED",
+        "current_reliability_pct": 90.0,
+        "critical_reliability_threshold_pct": 90.0,
+        "winning_model": "N/A",
+        "uncertainty_rmse": null,
+        "calendar_estimate_status": "AVAILABLE",
+        "calendar_method": "OUTLIER_RESISTANT_MEDIAN",
+        "calendar_provenance": "EXPERIMENT_BASED_ESTIMATE",
+        "scheduling_reliability": "EXPERIMENT_CADENCE_ONLY",
+        "forecast_history_ok": true,
+        "forecast_history_count": 0
+      },
+      "impact_and_ai": {
+        "lineage_graph_ok": true,
+        "consumer_config_status": "UNCONFIGURED",
+        "trace_ok": true,
+        "lineage_impact_ok": true,
+        "explanations_latest_ok": true,
+        "provider_mode": "DETERMINISTIC_RULES",
+        "prevention_ok": true
+      }
+    },
+    "commodity_stock_canonical": {
+      "pipeline_health": {
+        "overview_ok": true,
+        "runs_ok": true,
+        "runs_returned": 100,
+        "run_detail_ok": true,
+        "stage_breakdown_ok": true,
+        "stage_names": [
+          "EXTRACTED",
+          "TRANSFORMED",
+          "VALIDATED",
+          "SENT",
+          "RECEIVED",
+          "PERSISTED"
+        ],
+        "quality_profiles_ok": true,
+        "quality_profiles_count": 5,
+        "latest_dqi": null
+      },
+      "failure_investigation": {
+        "anomalies_ok": true,
+        "anomaly_detail_ok": true,
+        "anomaly_evidence_ok": true,
+        "severity_ok": true,
+        "current_severity": "CRITICAL",
+        "root_cause_ok": true,
+        "primary_cause": "DESTINATION_PERSISTENCE_FAILURE",
+        "quarantine_ok": true,
+        "run_explanation_ok": true,
+        "explanation_generated_at": "2026-12-13T18:30:25.057623+00:00"
+      },
+      "reliability_forecast": {
+        "forecast_ok": true,
+        "status": "FORECASTED",
+        "horizon_breach_status": "POSSIBLE_BREACH_WITHIN_HORIZON",
+        "current_reliability_pct": 90.0,
+        "critical_reliability_threshold_pct": 90.0,
+        "winning_model": "HOLT_EXPONENTIAL",
+        "uncertainty_rmse": 4.1216,
+        "calendar_estimate_status": "AVAILABLE",
+        "calendar_method": "OUTLIER_RESISTANT_MEDIAN",
+        "calendar_provenance": "EXPERIMENT_BASED_ESTIMATE",
+        "scheduling_reliability": "EXPERIMENT_CADENCE_ONLY",
+        "forecast_history_ok": true,
+        "forecast_history_count": 0
+      },
+      "impact_and_ai": {
+        "lineage_graph_ok": true,
+        "consumer_config_status": "UNCONFIGURED",
+        "trace_ok": true,
+        "lineage_impact_ok": true,
+        "explanations_latest_ok": true,
+        "provider_mode": "DETERMINISTIC_RULES",
+        "prevention_ok": true
+      }
+    }
+  },
+  "dataset_isolation": [
+    {
+      "endpoint": "/api/runs/FCAST_canonical_hospital_directory_100?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/runs/FCAST_canonical_hospital_directory_100/stage-breakdown?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/runs/FCAST_canonical_hospital_directory_100/root-cause?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/runs/FCAST_canonical_hospital_directory_100/lineage-impact?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/runs/FCAST_canonical_hospital_directory_100/explanation?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/anomalies/ANOM-FCAST_canonical_hospital_directory_100?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "endpoint": "/api/anomalies/ANOM-FCAST_canonical_hospital_directory_100/evidence?dataset_name=canonical_aadhar",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    }
+  ],
+  "automated_tests": {
+    "returncode": 0,
+    "summary_line": "103 passed, 25 warnings in 7.80s",
+    "stdout_tail": "tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach\ntests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach\ntests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical\ntests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical\ntests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical\n  D:\\Data_pipeline_failure\\.venv\\Lib\\site-packages\\statsmodels\\tsa\\holtwinters\\model.py:1387: RuntimeWarning: divide by zero encountered in log\n    bic = self.nobs * np.log(sse / self.nobs) + k * np.log(self.nobs)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n103 passed, 25 warnings in 7.80s"
+  },
+  "page_assessments": {
+    "Pipeline Health": "PASS",
+    "Failure Investigation": "PASS",
+    "Reliability Forecast": "PASS",
+    "Impact Analysis & AI Insights": "PASS",
+    "Dataset Isolation": "PASS"
+  }
+}

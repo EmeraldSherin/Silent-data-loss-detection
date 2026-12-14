@@ -1,0 +1,94 @@
+{
+    "dataset_name": "canonical_aadhar_demographic",
+    "schema_version": "1.0.0",
+    "baseline_type": "STATIC_REFERENCE",
+    "baseline_method": "VERIFIED_RAW_SOURCE_PROFILE",
+    "expected_records": 500000,
+    "field_count": 10,
+    "null_rates_pct": {
+        "source_system": 0.0,
+        "entity_type": 0.0,
+        "schema_version": 0.0,
+        "source_row_number": 0.0,
+        "date": 0.0,
+        "state": 0.0,
+        "district": 0.0,
+        "pincode": 0.0,
+        "demographic_age_5_17": 0.0,
+        "demographic_age_18_plus": 0.0
+    },
+    "unique_counts": {
+        "state": {
+            "unique_count": 58
+        },
+        "district": {
+            "unique_count": 955
+        },
+        "pincode": {
+            "unique_count": 19607
+        }
+    },
+    "numeric_stats": {
+        "source_row_number": {
+            "count": 500000,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1.0,
+            "max": 500000.0,
+            "mean": 250000.5,
+            "std": 144337.567296
+        },
+        "pincode": {
+            "count": 500000,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 110001.0,
+            "max": 855456.0,
+            "mean": 529213.514372,
+            "std": 197602.445161
+        },
+        "demographic_age_5_17": {
+            "count": 500000,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 0.0,
+            "max": 2690.0,
+            "mean": 2.875866,
+            "std": 19.741749
+        },
+        "demographic_age_18_plus": {
+            "count": 500000,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 0.0,
+            "max": 15090.0,
+            "mean": 25.714186,
+            "std": 158.938104
+        }
+    },
+    "date_stats": {
+        "date": {
+            "valid_count": 500000,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": "2025-03-01",
+            "max": "2025-12-29"
+        }
+    },
+    "identifier_stats": {
+        "field": "source_row_number",
+        "unique_count": 500000,
+        "duplicate_count": 0,
+        "null_count": 0
+    },
+    "source_file": "api_data_aadhar_demographic_0_500000.csv",
+    "source_path": "D:\\fyp_dataset\\api_data_aadhar_demographic_0_500000.csv",
+    "generated_at": "2026-11-27T04:32:39.469367+00:00",
+    "mapping_audit": {
+        "total_input_records": 500000,
+        "total_mapped_fields": 3500000,
+        "unmapped_field_frequency": {}
+    },
+    "baseline_version": "1.0.0",
+    "approval_status": "PENDING_REVIEW"
+}

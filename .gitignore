@@ -1,0 +1,28 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Frontend Dependencies & Build
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# SQLite Databases & Backups (large binary files)
+*.db
+*.db-wal
+*.db-shm
+data/backups/
+
+# Large Raw CSVs & Env Secrets
+data/raw/
+.env
+
+# Logs & OS Artifacts
+*.log
+.DS_Store
+Thumbs.db

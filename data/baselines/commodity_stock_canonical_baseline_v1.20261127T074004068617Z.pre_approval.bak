@@ -1,0 +1,123 @@
+{
+    "dataset_name": "commodity_stock_canonical",
+    "schema_version": "1.0.0",
+    "baseline_type": "STATIC_REFERENCE",
+    "baseline_method": "VERIFIED_RAW_SOURCE_PROFILE",
+    "expected_records": 15575,
+    "field_count": 18,
+    "null_rates_pct": {
+        "source_system": 0.0,
+        "entity_type": 0.0,
+        "schema_version": 0.0,
+        "source_record_id": 0.0,
+        "dataset_name": 0.0,
+        "commodity_id": 0.0,
+        "commodity_name": 0.0,
+        "observation_date": 0.0,
+        "day_of_month": 0.0,
+        "month": 0.0,
+        "year": 0.0,
+        "region_name": 0.0,
+        "region_label": 0.0,
+        "district_name": 0.0,
+        "district_code": 0.0,
+        "total_stock": 0.0,
+        "commodity_stock": 0.0,
+        "stock": 0.0
+    },
+    "unique_counts": {
+        "commodity_id": {
+            "unique_count": 1
+        },
+        "commodity_name": {
+            "unique_count": 1
+        },
+        "region_name": {
+            "unique_count": 26
+        },
+        "district_name": {
+            "unique_count": 151
+        }
+    },
+    "numeric_stats": {
+        "day_of_month": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1.0,
+            "max": 31.0,
+            "mean": 14.905361,
+            "std": 8.762896
+        },
+        "month": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1.0,
+            "max": 5.0,
+            "mean": 2.379326,
+            "std": 1.175975
+        },
+        "year": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 2025.0,
+            "max": 2025.0,
+            "mean": 2025.0,
+            "std": 0.0
+        },
+        "total_stock": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1910.965,
+            "max": 131980813.3001,
+            "mean": 18913535.461538,
+            "std": 33699210.673837
+        },
+        "commodity_stock": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 1910.965,
+            "max": 131980813.3001,
+            "mean": 18913535.461538,
+            "std": 33699210.673837
+        },
+        "stock": {
+            "count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": 50.1628,
+            "max": 24470002.34684,
+            "mean": 1785332.623772,
+            "std": 3495504.410963
+        }
+    },
+    "date_stats": {
+        "observation_date": {
+            "valid_count": 15575,
+            "null_count": 0,
+            "invalid_count": 0,
+            "min": "2025-01-01",
+            "max": "2025-05-26"
+        }
+    },
+    "identifier_stats": {
+        "field": "source_record_id",
+        "unique_count": 15575,
+        "duplicate_count": 0,
+        "null_count": 0
+    },
+    "source_file": "commodity.csv",
+    "source_path": "D:\\fyp_dataset\\commodity.csv",
+    "generated_at": "2026-11-27T04:32:41.266492+00:00",
+    "mapping_audit": {
+        "total_input_records": 15575,
+        "total_mapped_fields": 202475,
+        "unmapped_field_frequency": {}
+    },
+    "baseline_version": "1.0.0",
+    "approval_status": "PENDING_REVIEW"
+}

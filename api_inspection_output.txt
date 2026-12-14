@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261213182534
+Username: USER\emera
+RunAs User: USER\emera
+Configuration Name: 
+Machine: USER (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\emera\AppData\Local\Programs\Antigravity IDE\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 30784
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\api_inspection_output.txt
+]633;D;0]633;A]633;P;Cwd=D:\x5cData_pipeline_failurePS D:\Data_pipeline_failure> ]633;B
+PS>& "D:\Data_pipeline_failure\.venv\Scripts\python.exe" "C:\Users\emera\.gemini\antigravity\brain\6553493f-beab-49c5-866f-95ec8bff20f7\scratch\run_complete_verification.py"
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cData_pipeline_failurePS D:\Data_pipeline_failure> ]633;B
+PS>.venv\Scripts\python.exe python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+]633;D;1]633;A]633;P;Cwd=D:\x5cData_pipeline_failurePS D:\Data_pipeline_failure> ]633;B
+PS>cd D:\Data_pipeline_failure
+]633;D;0]633;A]633;P;Cwd=D:\x5cData_pipeline_failurePS D:\Data_pipeline_failure> ]633;B
+PS>.\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+]633;D;1]633;A]633;P;Cwd=D:\x5cData_pipeline_failurePS D:\Data_pipeline_failure> ]633;B
