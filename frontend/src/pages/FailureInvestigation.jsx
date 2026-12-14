@@ -1,137 +1,340 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import api from '../api.js';
 import { useAsync, fmtInt, fmtNum, fmtPct, fmtDateTime } from '../hooks.js';
 import { useDataset } from '../datasetContext.js';
 import { Async, Drawer, Facts, Kpi, Notice, PageHeader, Panel, Pill, Table } from '../components/ui.jsx';
 
-const human = (k) => { const s = String(k ?? '').toLowerCase().replaceAll('_', ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const human = (k) => {
+  const s = String(k ?? '').toLowerCase().replaceAll('_', ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 const RANK = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
 const SEVERITIES = ['ALL', ...[...RANK].reverse()];
+const SEV_COLORS = { CRITICAL: '#9a2219', HIGH: '#b84a2b', MEDIUM: '#c78812', LOW: '#2e6f56' };
 const primaryCause = (a) => a.diagnosis?.ranked_causes?.[0]?.cause_code;
 
+const ENTITY_TO_DATASET = {
+  'Hospital Directory': 'canonical_hospital_directory',
+  'Aadhaar Enrolment': 'canonical_aadhar',
+  'Aadhaar Demographic': 'canonical_aadhar_demographic',
+  'Commodity Stock': 'commodity_stock_canonical',
+};
+
+const inferDatasetForAnomaly = (a, runDatasetMap) => {
+  if (runDatasetMap[a.run_id]) return runDatasetMap[a.run_id];
+  const prefix = String(a.affected_entity || '').split('/')[0].trim();
+  return ENTITY_TO_DATASET[prefix] || undefined;
+};
+
 export default function FailureInvestigation() {
-  const { name, dataset } = useDataset();
+  const { selectedFilter, isAll, dataset, runs, isAllRuns, selectedRunId, selectedRun } = useDataset();
+  const activeRunDs = !isAllRuns && selectedRun ? (selectedRun.canonical_dataset || selectedRun.dataset_name) : undefined;
+  const dsParam = activeRunDs || (isAll ? undefined : selectedFilter);
   const [params, setParams] = useSearchParams();
-  const list = useAsync(() => api.anomalies({ datasetName: name, limit: 200 }), `an-${name}`);
-  const severity = useAsync(() => api.severity(name), `sev-${name}`);
+  const list = useAsync(() => api.anomalies({ datasetName: dsParam, limit: 200 }), `an-${dsParam ?? 'ALL'}`);
+  const severity = useAsync(() => (dsParam ? api.severity(dsParam) : Promise.resolve(null)), `sev-${dsParam ?? 'ALL'}`);
   const open = (id) => setParams(id ? { incident: id } : {});
+
+  const runDatasetMap = useMemo(() => {
+    const map = {};
+    (Array.isArray(runs) ? runs : []).forEach((r) => {
+      map[r.run_id] = r.canonical_dataset || r.dataset_name;
+    });
+    return map;
+  }, [runs]);
+
+  const subtitle = !isAllRuns && selectedRun
+    ? `Detected anomalies for pipeline ${selectedRun.run_id} (${activeRunDs ?? selectedFilter}).`
+    : isAll
+    ? 'Detected anomalies across all datasets. Select an incident card to inspect root cause and evidence.'
+    : `Detected anomalies for ${dataset?.display_name ?? selectedFilter}. Select an incident card for full investigation.`;
+
   return (
     <>
-      <PageHeader title="Failure investigation" description={`Detected anomalies for ${dataset.display_name}. Select an incident for the full investigation.`} />
+      <PageHeader title="Failure Investigation" description={subtitle} />
       <Async state={list}>
-        {(data) => (Array.isArray(data) && data.length
-          ? <Content name={name} items={data} sev={severity} selectedId={params.get('incident')} open={open} />
-          : <Notice kind="empty" title="No anomalies detected for this dataset">Anomalies appear here when a run loses or quarantines records.</Notice>)}
+        {(data) => {
+          const allItems = Array.isArray(data) ? data : [];
+          const scopedItems = isAllRuns ? allItems : allItems.filter((i) => i.run_id === selectedRunId);
+          return scopedItems.length ? (
+            <Content
+              key={`${dsParam ?? 'ALL'}-${selectedRunId}`}
+              items={scopedItems}
+              sev={severity}
+              runDatasetMap={runDatasetMap}
+              selectedId={params.get('incident')}
+              open={open}
+            />
+          ) : (
+            <Notice kind="empty" title={isAllRuns ? 'No anomalies detected' : `No anomalies detected for ${selectedRunId}`}>
+              {isAllRuns
+                ? 'Anomalies appear here when a pipeline run experiences record loss or validation quarantines.'
+                : 'This pipeline execution completed without recorded anomalies. Select "All Pipelines" or another run to inspect incidents.'}
+            </Notice>
+          );
+        }}
       </Async>
     </>
   );
 }
 
-function Content({ name, items, sev, selectedId, open }) {
+function Content({ items, sev, runDatasetMap, selectedId, open }) {
   const [filter, setFilter] = useState('ALL');
-  const rows = filter === 'ALL' ? items : items.filter((i) => i.severity === filter);
+  const [page, setPage] = useState(0);
+  const pageSize = 12;
+
+  const rows = useMemo(
+    () => (filter === 'ALL' ? items : items.filter((i) => i.severity === filter)),
+    [items, filter],
+  );
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const safePage = Math.min(page, totalPages - 1);
+  const visible = rows.slice(safePage * pageSize, (safePage + 1) * pageSize);
+
   const selected = items.find((i) => i.anomaly_id === selectedId);
   const top = items.reduce((m, i) => (RANK.indexOf(i.severity) > RANK.indexOf(m) ? i.severity : m), 'LOW');
-  const counts = RANK.map((s) => [s, items.filter((i) => i.severity === s).length]).filter(([, n]) => n).reverse().map(([s, n]) => `${n} ${s.toLowerCase()}`).join(', ');
   const s = sev.data;
+
+  const sevDist = useMemo(
+    () =>
+      RANK.map((level) => ({
+        name: human(level),
+        key: level,
+        value: items.filter((i) => i.severity === level).length,
+        color: SEV_COLORS[level],
+      })).filter((d) => d.value > 0),
+    [items],
+  );
+
+  const trendData = useMemo(() => {
+    const itemRunIds = new Set(items.map((i) => i.run_id));
+    const source = s?.snapshots?.length
+      ? s.snapshots
+          .filter((x) => itemRunIds.has(x.run_id))
+          .map((x) => ({
+            run_id: x.run_id,
+            t: new Date(x.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            loss: x.loss_rate_pct,
+          }))
+      : [];
+    if (source.length > 0) return source;
+    return [...items]
+      .slice(0, 40)
+      .reverse()
+      .map((i) => ({
+        run_id: i.run_id,
+        t: new Date(i.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        loss: i.loss_rate_pct ?? 0,
+      }));
+  }, [s, items]);
 
   return (
     <>
       <div className="kpi-grid">
-        <Kpi label="Detected anomalies" value={fmtInt(items.length)} hint={counts} />
-        <Kpi label="Highest severity" value={<Pill value={top} />} />
-        <Kpi label="Highest data loss" value={fmtPct(Math.max(...items.map((i) => i.loss_rate_pct ?? 0)))} />
-        <Kpi label="Records unaccounted for" value={fmtInt(items.reduce((t, i) => t + (i.missing_records ?? 0), 0))} hint={`${fmtInt(items.reduce((t, i) => t + (i.quarantined_records ?? 0), 0))} quarantined`} />
-        <Kpi label="Severity pattern" value={s ? human(s.pattern) : '—'} hint={s ? `${fmtInt(s.runs_evaluated_count)} runs evaluated` : sev.error ? 'Unavailable' : 'Loading…'} />
+        <Kpi label="Detected anomalies" value={fmtInt(items.length)} tone={items.length > 0 ? 'warn' : 'ok'} hint={`${fmtInt(items.filter((i) => i.status === 'OPEN').length)} open`} />
+        <Kpi label="Highest severity" value={<Pill value={top} />} tone={top === 'CRITICAL' || top === 'HIGH' ? 'bad' : 'warn'} />
+        <Kpi label="Peak data loss" value={fmtPct(Math.max(...items.map((i) => i.loss_rate_pct ?? 0)))} tone="bad" />
+        <Kpi
+          label="Unpersisted records"
+          value={fmtInt(items.reduce((t, i) => t + (i.missing_records ?? 0), 0))}
+          hint={`${fmtInt(items.reduce((t, i) => t + (i.quarantined_records ?? 0), 0))} quarantined`}
+        />
+      </div>
+
+      <div className="grid-2">
+        <Panel title="Severity distribution" subtitle="Proportion of detected incidents by severity tier.">
+          <div className="chart-box">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={sevDist} dataKey="value" nameKey="name" innerRadius={58} outerRadius={92} paddingAngle={3}>
+                  {sevDist.map((entry) => (
+                    <Cell key={entry.key} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip formatter={(v) => `${fmtInt(v)} incidents`} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="legend">
+            {sevDist.map((d) => (
+              <span key={d.key}>
+                <i className="lg" style={{ background: d.color, borderColor: d.color }} />
+                {d.name}: {fmtInt(d.value)}
+              </span>
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="Anomaly loss trend" subtitle="Record loss rate across recent anomalous executions.">
+          {trendData.length === 0 ? (
+            <Notice kind="na" title="No run history reported" />
+          ) : (
+            <div className="chart-box">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={trendData} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+                  <CartesianGrid stroke="#e8e1d5" vertical={false} />
+                  <XAxis dataKey="t" tick={{ fontSize: 11 }} minTickGap={24} />
+                  <YAxis tick={{ fontSize: 11 }} width={40} unit="%" />
+                  <Tooltip formatter={(v) => `${v}%`} labelFormatter={(l, p) => p?.[0]?.payload?.run_id ?? l} />
+                  <Bar dataKey="loss" name="Loss rate %" radius={[4, 4, 0, 0]}>
+                    {trendData.map((x) => (
+                      <Cell key={x.run_id} fill={x.run_id === selected?.run_id ? '#9a2219' : '#c9886b'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </Panel>
       </div>
 
       <Panel
-        title="Detected anomalies" subtitle="Detection method is not reported by the backend, so it is not listed." flush
-        actions={<select className="plain-select" aria-label="Filter by severity" value={filter} onChange={(e) => setFilter(e.target.value)}>{SEVERITIES.map((v) => <option key={v} value={v}>{v === 'ALL' ? 'All severities' : human(v)}</option>)}</select>}
-      >
-        <Table
-          rows={rows} rowKey={(r) => r.anomaly_id} selectedKey={selectedId} onRowClick={(r) => open(r.anomaly_id)} empty="No anomalies match this severity."
-          columns={[
-            { key: 'title', label: 'Anomaly type' },
-            { key: 'affected_entity', label: 'Dataset' },
-            { key: 'run_id', label: 'Execution ID' },
-            { key: 'severity', label: 'Severity', render: (r) => <Pill value={r.severity} /> },
-            { key: 'status', label: 'Status', render: (r) => <Pill value={r.status} /> },
-            { key: 'expected_records', label: 'Expected', align: 'right', render: (r) => fmtInt(r.expected_records) },
-            { key: 'observed_records', label: 'Actual', align: 'right', render: (r) => fmtInt(r.observed_records) },
-            { key: 'loss_rate_pct', label: 'Data loss', align: 'right', render: (r) => fmtPct(r.loss_rate_pct) },
-            { key: 'timestamp', label: 'Detected', render: (r) => fmtDateTime(r.timestamp) },
-          ]}
-        />
-      </Panel>
-
-      <Panel title="Record loss across runs" subtitle="Loss rate for every run of this dataset. The selected incident's run is highlighted.">
-        <Async state={sev}>
-          {(d) => {
-            const snaps = (d?.snapshots || []).map((x) => ({ run_id: x.run_id, t: new Date(x.timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), loss: x.loss_rate_pct }));
-            return (
+        title="Detected incident cards"
+        subtitle={`Showing ${fmtInt(rows.length)} incident(s). Click any card to inspect ranked root causes, stage evidence, and AI explanation.`}
+        actions={
+          <div className="explorer-controls">
+            <select
+              className="plain-select"
+              aria-label="Filter by severity"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value);
+                setPage(0);
+              }}
+            >
+              {SEVERITIES.map((v) => (
+                <option key={v} value={v}>
+                  {v === 'ALL' ? 'All severities' : human(v)}
+                </option>
+              ))}
+            </select>
+            {totalPages > 1 && (
               <>
-                <Facts items={[['Current severity', <Pill key="s" value={d.current_severity} />], ['Loss velocity', fmtNum(d.loss_velocity, 3)], ['Escalating', d.is_escalating ? 'Yes' : 'No'], ['Persistent', d.is_persistent ? 'Yes' : 'No']]} />
-                {d.rationale && <p className="muted-text">{d.rationale}</p>}
-                {snaps.length === 0 ? <Notice kind="na" title="No run history reported" /> : (
-                  <div className="chart-box">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={snaps} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                        <CartesianGrid stroke="#e3e8ef" vertical={false} />
-                        <XAxis dataKey="t" tick={{ fontSize: 11 }} minTickGap={24} />
-                        <YAxis tick={{ fontSize: 11 }} width={40} unit="%" />
-                        <Tooltip formatter={(v) => `${v}%`} labelFormatter={(l, p) => p?.[0]?.payload?.run_id ?? l} />
-                        <Bar dataKey="loss" name="Loss rate" radius={[3, 3, 0, 0]}>
-                          {snaps.map((x) => <Cell key={x.run_id} fill={x.run_id === selected?.run_id ? '#2557d6' : '#b8c7ea'} />)}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                )}
+                <button type="button" className="btn btn-quiet" disabled={safePage === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
+                  Prev
+                </button>
+                <span className="muted-text">Page {safePage + 1} / {totalPages}</span>
+                <button type="button" className="btn btn-quiet" disabled={safePage >= totalPages - 1} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>
+                  Next
+                </button>
               </>
-            );
-          }}
-        </Async>
+            )}
+          </div>
+        }
+      >
+        {visible.length === 0 ? (
+          <Notice kind="empty" title="No anomalies match this severity" />
+        ) : (
+          <div className="run-grid">
+            {visible.map((r) => (
+              <button
+                key={r.anomaly_id}
+                type="button"
+                className={`run-card ${r.anomaly_id === selectedId ? 'active' : ''}`}
+                onClick={() => open(r.anomaly_id)}
+              >
+                <div className="run-card-head">
+                  <span className="run-card-id" title={r.run_id}>{r.run_id}</span>
+                  <Pill value={r.severity} />
+                </div>
+                <div className="run-card-meta">
+                  <span>{r.affected_entity?.split('/')[0]?.trim()}</span>
+                  <span>{fmtDateTime(r.timestamp)}</span>
+                </div>
+                <div className="muted-text" style={{ margin: 0, fontWeight: 500, color: 'var(--navy)' }}>
+                  {r.title}
+                </div>
+                <div className="run-card-metrics">
+                  <div><span>Actual / Exp</span><strong>{fmtInt(r.observed_records)} / {fmtInt(r.expected_records)}</strong></div>
+                  <div><span>Loss</span><strong>{fmtPct(r.loss_rate_pct)}</strong></div>
+                  <div><span>DQI</span><strong>{fmtNum(r.dqi)}</strong></div>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
       </Panel>
 
-      <Drawer open={!!selected} onClose={() => open(null)} title={selected?.title} subtitle={selected ? `${selected.affected_entity}` : ''}>
-        {selected && <Detail a={selected} items={items} name={name} />}
+      <Drawer open={!!selected} onClose={() => open(null)} title={selected?.title} subtitle={selected ? selected.affected_entity : ''}>
+        {selected && <Detail a={selected} items={items} runDataset={inferDatasetForAnomaly(selected, runDatasetMap)} />}
       </Drawer>
     </>
   );
 }
 
 function BulletList({ list }) {
-  return list?.length ? <ul className="plain-list">{list.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="muted-text">None reported.</p>;
+  return list?.length ? (
+    <ul className="plain-list">{list.map((x) => <li key={x}>{x}</li>)}</ul>
+  ) : (
+    <p className="muted-text">None reported.</p>
+  );
 }
 
-function Detail({ a, items, name }) {
+function Detail({ a, items, runDataset }) {
   const d = a.diagnosis || {};
-  const ev = useAsync(() => api.anomalyEvidence(a.anomaly_id, name), `ev-${a.anomaly_id}`);
-  const rc = useAsync(() => api.rootCause(a.run_id, name), `rc-${a.run_id}`);
+  const ev = useAsync(() => api.anomalyEvidence(a.anomaly_id, runDataset), `ev-${a.anomaly_id}-${runDataset}`);
+  const rc = useAsync(() => api.rootCause(a.run_id, runDataset), `rc-${a.run_id}-${runDataset}`);
+  const expl = useAsync(() => api.runExplanation(a.run_id, runDataset), `expl-${a.run_id}-${runDataset}`);
   const others = items.filter((i) => i.anomaly_id !== a.anomaly_id);
   const same = others.filter((i) => primaryCause(i) && primaryCause(i) === primaryCause(a));
   const avg = others.length ? others.reduce((t, i) => t + (i.loss_rate_pct ?? 0), 0) / others.length : null;
 
   return (
     <>
-      <div className="drawer-tags"><Pill value={a.severity} /><Pill value={a.status} /><span className="muted-text">Detected {fmtDateTime(a.timestamp)}</span></div>
+      <div className="drawer-tags">
+        <Pill value={a.severity} />
+        <Pill value={a.status} />
+        <span className="muted-text">Detected {fmtDateTime(a.timestamp)}</span>
+      </div>
       <section className="drawer-sec">
         <h3>Incident summary</h3>
-        <Facts items={[['Dataset', a.affected_entity], ['Source system', a.source_system], ['Execution ID', a.run_id], ['Anomaly type', a.title], ['Detection method', 'Not provided by backend'], ['Expected records', fmtInt(a.expected_records)], ['Actual records', fmtInt(a.observed_records)], ['Missing records', fmtInt(a.missing_records)], ['Quarantined records', fmtInt(a.quarantined_records)], ['Data loss', fmtPct(a.loss_rate_pct)], ['Data quality index', fmtNum(a.dqi)], ['Reconciliation', a.reconciliation_discrepancy]]} />
+        <Facts
+          items={[
+            ['Dataset', a.affected_entity],
+            ['Source system', a.source_system],
+            ['Execution ID', a.run_id],
+            ['Anomaly type', a.title],
+            ['Detection method', 'Not provided by backend'],
+            ['Expected records', fmtInt(a.expected_records)],
+            ['Actual records', fmtInt(a.observed_records)],
+            ['Missing records', fmtInt(a.missing_records)],
+            ['Quarantined records', fmtInt(a.quarantined_records)],
+            ['Data loss', fmtPct(a.loss_rate_pct)],
+            ['Data quality index', fmtNum(a.dqi)],
+            ['Reconciliation', a.reconciliation_discrepancy],
+          ]}
+        />
         {d.detected && <p>{d.detected}</p>}
         {d.quantified_deviation && <p className="muted-text">{d.quantified_deviation}</p>}
       </section>
 
       <section className="drawer-sec">
         <h3>Root-cause ranking</h3>
-        {(d.ranked_causes || []).length === 0 ? <Notice kind="na" title="No ranked causes reported" /> : (
+        {(d.ranked_causes || []).length === 0 ? (
+          <Notice kind="na" title="No ranked causes reported" />
+        ) : (
           <ol className="causes">
             {d.ranked_causes.map((c) => (
               <li key={`${c.rank}-${c.cause_code}`}>
-                <div className="cause-head"><span className="rank">{c.rank}</span><strong>{human(c.cause_code)}</strong><Pill value={c.confidence} /><Pill tone="neutral">{human(c.stage_origin)}</Pill></div>
+                <div className="cause-head">
+                  <span className="rank">{c.rank}</span>
+                  <strong>{human(c.cause_code)}</strong>
+                  <Pill value={c.confidence} />
+                  <Pill tone="neutral">{human(c.stage_origin)}</Pill>
+                </div>
                 <p>{c.description}</p>
                 {c.plausibility && <p className="muted-text">{c.plausibility}</p>}
               </li>
@@ -142,7 +345,14 @@ function Detail({ a, items, name }) {
         <Async state={rc}>
           {(r) => (
             <>
-              <Facts items={[['Primary cause', human(r.primary_cause)], ['Confidence', <Pill key="c" value={r.confidence} />], ['Silent failure', r.is_silent_failure ? 'Yes' : 'No'], ['Affected stages', (r.affected_stages || []).map(human).join(', ')]]} />
+              <Facts
+                items={[
+                  ['Primary cause', human(r.primary_cause)],
+                  ['Confidence', <Pill key="c" value={r.confidence} />],
+                  ['Silent failure', r.is_silent_failure ? 'Yes' : 'No'],
+                  ['Affected stages', (r.affected_stages || []).map(human).join(', ')],
+                ]}
+              />
               {r.diagnostic_narrative && <p className="muted-text">{r.diagnostic_narrative}</p>}
               {r.contributing_factors?.length > 0 && <BulletList list={r.contributing_factors} />}
             </>
@@ -157,38 +367,75 @@ function Detail({ a, items, name }) {
           {(e) => (
             <>
               <h4>Records at each stage</h4>
-              <Table rows={Object.entries(e.stage_ledger || {})} rowKey={([k]) => k} empty="No stage ledger recorded." columns={[{ key: 'k', label: 'Stage', render: ([k]) => human(k) }, { key: 'v', label: 'Records', align: 'right', render: ([, v]) => fmtInt(v) }]} />
+              <Table
+                rows={Object.entries(e.stage_ledger || {})}
+                rowKey={([k]) => k}
+                empty="No stage ledger recorded."
+                columns={[
+                  { key: 'k', label: 'Stage', render: ([k]) => human(k) },
+                  { key: 'v', label: 'Records', align: 'right', render: ([, v]) => fmtInt(v) },
+                ]}
+              />
               {Object.keys(e.root_cause_quantitative_evidence?.error_distribution || {}).length > 0 && (
                 <>
                   <h4>Rejection types</h4>
-                  <Table rows={Object.entries(e.root_cause_quantitative_evidence.error_distribution)} rowKey={([k]) => k} columns={[{ key: 'k', label: 'Type', render: ([k]) => human(k) }, { key: 'v', label: 'Records', align: 'right', render: ([, v]) => fmtInt(v) }]} />
+                  <Table
+                    rows={Object.entries(e.root_cause_quantitative_evidence.error_distribution)}
+                    rowKey={([k]) => k}
+                    columns={[
+                      { key: 'k', label: 'Type', render: ([k]) => human(k) },
+                      { key: 'v', label: 'Records', align: 'right', render: ([, v]) => fmtInt(v) },
+                    ]}
+                  />
                 </>
               )}
               {e.quarantine_sample?.length > 0 && (
                 <>
                   <h4>Quarantined record sample</h4>
-                  <Table rows={e.quarantine_sample} rowKey={(r) => r.id} columns={[{ key: 'record_identifier', label: 'Record' }, { key: 'stage', label: 'Stage', render: (r) => human(r.stage) }, { key: 'error_message', label: 'Error' }]} />
+                  <Table
+                    rows={e.quarantine_sample}
+                    rowKey={(r) => r.id}
+                    columns={[
+                      { key: 'record_identifier', label: 'Record' },
+                      { key: 'stage', label: 'Stage', render: (r) => human(r.stage) },
+                      { key: 'error_message', label: 'Error' },
+                    ]}
+                  />
                 </>
               )}
             </>
           )}
         </Async>
-        <h4>Evidence not available</h4>
-        <BulletList list={d.missing_evidence} />
       </section>
 
       <section className="drawer-sec">
-        <h3>Historical comparison</h3>
-        {others.length === 0 ? <Notice kind="empty" title="No other incidents to compare">This is the only anomaly recorded for this dataset.</Notice> : (
-          <>
-            <Facts items={[['Other incidents', fmtInt(others.length)], ['Same primary cause', fmtInt(same.length)], ['This incident loss', fmtPct(a.loss_rate_pct)], ['Average loss of others', fmtPct(avg)], ['Largest other loss', fmtPct(Math.max(...others.map((i) => i.loss_rate_pct ?? 0)))]]} />
-            <Table rows={others.slice(0, 6)} rowKey={(r) => r.anomaly_id} columns={[{ key: 't', label: 'Detected', render: (r) => fmtDateTime(r.timestamp) }, { key: 'sev', label: 'Severity', render: (r) => <Pill value={r.severity} /> }, { key: 'm', label: 'Missing', align: 'right', render: (r) => fmtInt(r.missing_records) }, { key: 'l', label: 'Loss', align: 'right', render: (r) => fmtPct(r.loss_rate_pct) }]} />
-          </>
+        <h3>Run explanation</h3>
+        <Async state={expl}>
+          {(ex) => (
+            <>
+              <Facts
+                items={[
+                  ['Provider mode', human(ex.provider_mode)],
+                  ['Generated at', ex.generated_at ? fmtDateTime(ex.generated_at) : 'Not provided by backend'],
+                ]}
+              />
+              <p>{ex.executive_summary}</p>
+            </>
+          )}
+        </Async>
+      </section>
+
+      <section className="drawer-sec">
+        <h3>Historical comparison & recommendations</h3>
+        {others.length > 0 && (
+          <Facts
+            items={[
+              ['Other incidents', fmtInt(others.length)],
+              ['Same primary cause', fmtInt(same.length)],
+              ['Average other loss', fmtPct(avg)],
+            ]}
+          />
         )}
-      </section>
-
-      <section className="drawer-sec">
-        <h3>Recommended investigation steps</h3>
         <BulletList list={d.recommended_investigation_steps} />
       </section>
     </>

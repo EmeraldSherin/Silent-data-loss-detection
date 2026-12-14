@@ -11,24 +11,26 @@ const PRIORITY = { P0_CRITICAL: 'crit', P1_HIGH: 'bad', P2_MEDIUM: 'warn' };
 const METRICS = [['expected_records', 'Expected records'], ['persisted_records', 'Persisted records'], ['missing_records', 'Missing records'], ['quarantined_records', 'Quarantined records'], ['loss_rate_pct', 'Loss rate'], ['data_quality_index', 'Data quality index']];
 
 export default function ImpactAnalysis() {
-  const { name, dataset } = useDataset();
-  const runs = useAsync(() => api.runs(name), `runs-${name}`);
+  const { name, dataset, datasets, isAllRuns, selectedRun, selectRun } = useDataset();
+  const targetName = !isAllRuns && selectedRun ? (selectedRun.canonical_dataset || selectedRun.dataset_name || name) : name;
+  const targetDataset = datasets.find((d) => d.dataset_name === targetName) || dataset;
+  const runs = useAsync(() => api.runs(targetName), `runs-${targetName}`);
   return (
     <>
-      <PageHeader title="Impact analysis & AI insights" description={`Downstream impact and explanation for ${dataset.display_name}`} />
+      <PageHeader title="Impact analysis & AI insights" description={`Downstream impact and explanation for ${targetDataset?.display_name ?? targetName}`} />
       <Async state={runs}>
         {(data) => (Array.isArray(data) && data.length
-          ? <Body key={name} name={name} raw={data} />
+          ? <Body key={targetName} name={targetName} raw={data} activeRunId={!isAllRuns ? selectedRun?.run_id : null} onSelectRun={selectRun} />
           : <Notice kind="empty" title="No pipeline runs recorded for this dataset">Impact analysis needs at least one run.</Notice>)}
       </Async>
     </>
   );
 }
 
-function Body({ name, raw }) {
+function Body({ name, raw, activeRunId, onSelectRun }) {
   const runs = useMemo(() => [...raw].sort((a, b) => new Date(b.start_time) - new Date(a.start_time)), [raw]);
   const [pickedId, setPicked] = useState(null);
-  const run = runs.find((r) => r.run_id === pickedId) || runs[0];
+  const run = runs.find((r) => r.run_id === (activeRunId || pickedId)) || runs[0];
   const graph = useAsync(() => api.lineageGraph(name), `lg-${name}`);
   const impact = useAsync(() => api.lineageImpact(run.run_id, name), `li-${run.run_id}`);
   const ai = useAsync(() => api.runExplanation(run.run_id, name), `ai-${run.run_id}`);
@@ -40,7 +42,14 @@ function Body({ name, raw }) {
     <>
       <div className="toolbar">
         <label className="field"><span>Analysed run</span>
-          <select className="plain-select" value={run.run_id} onChange={(e) => setPicked(e.target.value)}>
+          <select
+            className="plain-select"
+            value={run.run_id}
+            onChange={(e) => {
+              setPicked(e.target.value);
+              onSelectRun?.(e.target.value);
+            }}
+          >
             {runs.map((r) => <option key={r.run_id} value={r.run_id}>{r.run_id} ({fmtDateTime(r.start_time)})</option>)}
           </select>
         </label>

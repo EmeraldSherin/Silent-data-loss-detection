@@ -1,0 +1,394 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.2, pytest-9.1.1, pluggy-1.7.0 -- D:\Data_pipeline_failure\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Data_pipeline_failure
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 294 items
+
+tests/test_anomaly_detector.py::test_clean_profile_is_normal PASSED      [  0%]
+tests/test_anomaly_detector.py::test_volume_deficit_is_detected PASSED   [  0%]
+tests/test_anomaly_detector.py::test_null_inflation_is_detected PASSED   [  1%]
+tests/test_anomaly_detector.py::test_empty_profile_is_critical PASSED    [  1%]
+tests/test_anomaly_detector.py::test_insufficient_history_skips_ml PASSED [  1%]
+tests/test_anomaly_detector.py::test_result_is_json_serializable PASSED  [  2%]
+tests/test_anomaly_detector.py::test_clean_partial_baseline_with_preexisting_quirks_is_normal PASSED [  2%]
+tests/test_anomaly_detector.py::test_stage_defects_reflected_in_evidence_and_non_saturating_scoring PASSED [  2%]
+tests/test_backend_api.py::test_api_health PASSED                        [  3%]
+tests/test_backend_api.py::test_dashboard_overview PASSED                [  3%]
+tests/test_backend_api.py::test_list_runs PASSED                         [  3%]
+tests/test_backend_api.py::test_anomalies_list_and_detail PASSED         [  4%]
+tests/test_backend_api.py::test_anomaly_not_found PASSED                 [  4%]
+tests/test_backend_api.py::test_severity_endpoint PASSED                 [  4%]
+tests/test_backend_api.py::test_forecasting_endpoint PASSED              [  5%]
+tests/test_backend_api.py::test_lineage_graph PASSED                     [  5%]
+tests/test_backend_api.py::test_lineage_impact PASSED                    [  5%]
+tests/test_backend_api.py::test_ai_explanations PASSED                   [  6%]
+tests/test_backend_api.py::test_prevention_playbook PASSED               [  6%]
+tests/test_backend_api.py::test_list_datasets_and_independent_lineage_endpoints PASSED [  6%]
+tests/test_backend_api.py::test_dataset_isolated_forecasting_endpoint PASSED [  7%]
+tests/test_baseline_generator.py::TestSourceDatasetSelection::test_all_four_datasets_configured PASSED [  7%]
+tests/test_baseline_generator.py::TestSourceDatasetSelection::test_dataset_alias_normalization PASSED [  7%]
+tests/test_baseline_generator.py::TestSourceDatasetSelection::test_missing_source_file_raises_file_not_found PASSED [  8%]
+tests/test_baseline_generator.py::TestSourceDatasetSelection::test_generate_all_iterates_all_datasets PASSED [  8%]
+tests/test_baseline_generator.py::TestCanonicalFieldMapping::test_raw_hospital_field_mapping PASSED [  8%]
+tests/test_baseline_generator.py::TestCanonicalFieldMapping::test_raw_aadhaar_enrolment_field_mapping PASSED [  9%]
+tests/test_baseline_generator.py::TestCanonicalFieldMapping::test_raw_commodity_stock_field_mapping PASSED [  9%]
+tests/test_baseline_generator.py::TestCanonicalFieldMapping::test_mapping_audit_summary_included PASSED [  9%]
+tests/test_baseline_generator.py::test_mapping_populates_schema_version[canonical_hospital_directory-HOSPITAL_DIRECTORY] PASSED [ 10%]
+tests/test_baseline_generator.py::test_mapping_populates_schema_version[canonical_aadhar-UIDAI_API] PASSED [ 10%]
+tests/test_baseline_generator.py::test_mapping_populates_schema_version[canonical_aadhar_demographic-UIDAI_API] PASSED [ 10%]
+tests/test_baseline_generator.py::test_mapping_populates_schema_version[commodity_stock_canonical-commodity_stock_csv] PASSED [ 11%]
+tests/test_baseline_generator.py::TestGeneratedIdentifiers::test_aadhaar_generates_source_row_number_when_missing PASSED [ 11%]
+tests/test_baseline_generator.py::TestGeneratedIdentifiers::test_commodity_generates_source_record_id_when_missing PASSED [ 11%]
+tests/test_baseline_generator.py::TestGeneratedIdentifiers::test_generated_identifiers_honor_row_offset PASSED [ 12%]
+tests/test_baseline_generator.py::TestGeneratedIdentifiers::test_preexisting_identifiers_are_not_overwritten PASSED [ 12%]
+tests/test_baseline_generator.py::TestGeneratedIdentifiers::test_hospital_dataset_does_not_inject_generated_ids PASSED [ 12%]
+tests/test_baseline_generator.py::TestDuplicateAndNullIdentifierDetection::test_duplicate_identifier_counting PASSED [ 13%]
+tests/test_baseline_generator.py::TestDuplicateAndNullIdentifierDetection::test_null_identifier_counting PASSED [ 13%]
+tests/test_baseline_generator.py::TestNumericStatisticsAndNullRates::test_numeric_statistics_calculation PASSED [ 13%]
+tests/test_baseline_generator.py::TestNumericStatisticsAndNullRates::test_numeric_stats_all_null PASSED [ 14%]
+tests/test_baseline_generator.py::TestNumericStatisticsAndNullRates::test_null_rates_percentage_calculation PASSED [ 14%]
+tests/test_baseline_generator.py::TestDateValidityStatistics::test_valid_iso_dates_min_max PASSED [ 14%]
+tests/test_baseline_generator.py::TestDateValidityStatistics::test_invalid_and_null_date_formats PASSED [ 15%]
+tests/test_baseline_generator.py::TestJSONOutputStructure::test_json_file_created_and_valid PASSED [ 15%]
+tests/test_baseline_generator.py::TestJSONOutputStructure::test_json_required_top_level_keys PASSED [ 15%]
+tests/test_baseline_generator.py::TestJSONOutputStructure::test_clean_for_json_and_json_safe_sanitization PASSED [ 16%]
+tests/test_baseline_generator.py::TestApprovalStatusAndVersioning::test_approval_status_is_pending_review PASSED [ 16%]
+tests/test_baseline_generator.py::TestChunkProcessing::test_chunk_processing_accumulates_all_records PASSED [ 17%]
+tests/test_baseline_generator.py::TestChunkProcessing::test_invalid_chunk_size_raises_value_error PASSED [ 17%]
+tests/test_baseline_generator.py::TestHandlingMissingOrInvalidSourceValues::test_is_null_helper PASSED [ 17%]
+tests/test_baseline_generator.py::TestHandlingMissingOrInvalidSourceValues::test_non_numeric_strings_increment_invalid_count PASSED [ 18%]
+tests/test_baseline_generator.py::TestHandlingMissingOrInvalidSourceValues::test_infinite_floats_increment_invalid_count PASSED [ 18%]
+tests/test_baseline_generator.py::TestHandlingMissingOrInvalidSourceValues::test_records_not_discarded_or_pydantic_validated PASSED [ 18%]
+tests/test_cli.py::TestCLIParser::test_parser_construction PASSED        [ 19%]
+tests/test_cli.py::TestCLIParser::test_status_command PASSED             [ 19%]
+tests/test_cli.py::TestCLIParser::test_run_command_clean PASSED          [ 19%]
+tests/test_cli.py::TestCLIParser::test_diagnose_command PASSED           [ 20%]
+tests/test_cli.py::TestCLIParser::test_forecast_command PASSED           [ 20%]
+tests/test_cli.py::TestCLIParser::test_lineage_attribute_command PASSED  [ 20%]
+tests/test_cli.py::TestCLIParser::test_lineage_run_command PASSED        [ 21%]
+tests/test_controlled_failure_scenarios.py::test_clean_baseline_reports_na_metrics_and_no_false_alarms PASSED [ 21%]
+tests/test_controlled_failure_scenarios.py::test_cf01_and_cf02_source_truncation_and_severe_loss[CF-01-5.0-2] PASSED [ 21%]
+tests/test_controlled_failure_scenarios.py::test_cf01_and_cf02_source_truncation_and_severe_loss[CF-02-30.0-12] PASSED [ 22%]
+tests/test_controlled_failure_scenarios.py::test_cf03_geographic_dropout_district_and_state PASSED [ 22%]
+tests/test_controlled_failure_scenarios.py::test_cf03_requires_explicit_geography PASSED [ 22%]
+tests/test_controlled_failure_scenarios.py::test_cf04_attribute_nullification_preserves_source_and_detects_inflation PASSED [ 23%]
+tests/test_controlled_failure_scenarios.py::test_cf05_transformation_mapping_loss_stage_evidence PASSED [ 23%]
+tests/test_controlled_failure_scenarios.py::test_cf06_value_violation_vs_structural_schema_violation PASSED [ 23%]
+tests/test_controlled_failure_scenarios.py::test_cf07_duplicate_delivery_detected_before_upsert PASSED [ 24%]
+tests/test_controlled_failure_scenarios.py::test_cf07_network_transport_loss_ledger_evidence PASSED [ 24%]
+tests/test_controlled_failure_scenarios.py::test_cf07_combined_duplicate_and_network_transport_loss PASSED [ 24%]
+tests/test_controlled_failure_scenarios.py::test_cf08_partial_destination_persistence PASSED [ 25%]
+tests/test_controlled_failure_scenarios.py::test_reproducibility_and_global_rng_isolation PASSED [ 25%]
+tests/test_controlled_failure_scenarios.py::test_stable_seed_and_minimum_one_policy PASSED [ 25%]
+tests/test_controlled_failure_scenarios.py::test_metrics_undefined_cases_return_na PASSED [ 26%]
+tests/test_controlled_failure_scenarios.py::test_experiment_runner_refuses_production_database PASSED [ 26%]
+tests/test_controlled_failure_scenarios.py::test_core_scenarios_list_covers_all_eight_scenarios PASSED [ 26%]
+tests/test_controlled_failure_scenarios.py::test_geographic_record_dropout_vs_attribute_nullification PASSED [ 27%]
+tests/test_controlled_failure_scenarios.py::test_clean_run_preserves_original_source_dqi_and_pipeline_dqi PASSED [ 27%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_loader_initialization PASSED [ 27%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_get_runs_dataframe PASSED [ 28%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_get_stage_breakdown PASSED [ 28%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_get_reconciliation_benchmarks PASSED [ 28%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_diagnose_run PASSED [ 29%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_evaluate_multi_run_severity PASSED [ 29%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_run_forecasting PASSED [ 29%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_evaluate_lineage_impact PASSED [ 30%]
+tests/test_dashboard.py::TestDashboardDataLoader::test_trace_attribute PASSED [ 30%]
+tests/test_database_isolation.py::test_default_database_path_unchanged_when_env_absent PASSED [ 30%]
+tests/test_database_isolation.py::test_env_var_selects_test_database PASSED [ 31%]
+tests/test_database_isolation.py::test_production_and_test_database_paths_are_different PASSED [ 31%]
+tests/test_database_isolation.py::test_all_services_resolve_same_test_database_path PASSED [ 31%]
+tests/test_database_isolation.py::test_health_endpoints_report_active_database_path PASSED [ 32%]
+tests/test_database_isolation.py::test_safeguard_test_mode_blocks_silent_production_fallback PASSED [ 32%]
+tests/test_database_isolation.py::test_safeguard_test_mode_blocks_production_database_path PASSED [ 32%]
+tests/test_database_isolation.py::test_database_schema_initializes_correctly_on_fresh_db PASSED [ 33%]
+tests/test_database_isolation.py::test_relative_path_resolution PASSED   [ 33%]
+tests/test_dataset_connectors.py::TestHospitalConnector::test_hospital_manifest PASSED [ 34%]
+tests/test_dataset_connectors.py::TestHospitalConnector::test_hospital_slicing_and_pagination PASSED [ 34%]
+tests/test_dataset_connectors.py::TestHospitalConnector::test_hospital_get_by_id PASSED [ 34%]
+tests/test_dataset_connectors.py::TestAadhaarEnrolmentConnector::test_aadhaar_enrolment_manifest PASSED [ 35%]
+tests/test_dataset_connectors.py::TestAadhaarEnrolmentConnector::test_aadhaar_enrolment_slicing PASSED [ 35%]
+tests/test_dataset_connectors.py::TestAadhaarEnrolmentConnector::test_aadhaar_enrolment_get_by_id PASSED [ 35%]
+tests/test_dataset_connectors.py::TestAadhaarDemographicConnector::test_aadhaar_demographic_manifest PASSED [ 36%]
+tests/test_dataset_connectors.py::TestAadhaarDemographicConnector::test_aadhaar_demographic_slicing PASSED [ 36%]
+tests/test_dataset_connectors.py::TestAadhaarDemographicConnector::test_aadhaar_demographic_get_by_id PASSED [ 36%]
+tests/test_dataset_connectors.py::TestCommodityStockConnector::test_commodity_stock_manifest PASSED [ 37%]
+tests/test_dataset_connectors.py::TestCommodityStockConnector::test_commodity_stock_string_identifier PASSED [ 37%]
+tests/test_dataset_connectors.py::TestCommodityStockConnector::test_commodity_stock_get_by_id PASSED [ 37%]
+tests/test_dataset_connectors.py::TestConnectorRegistryAndSimulator::test_api_connectors_registry_keys PASSED [ 38%]
+tests/test_dataset_connectors.py::TestConnectorRegistryAndSimulator::test_get_connector_valid_and_invalid PASSED [ 38%]
+tests/test_dataset_connectors.py::TestConnectorRegistryAndSimulator::test_simulated_connector_contract PASSED [ 38%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_generic_storage_initialization PASSED [ 39%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_fresh_database_initialization PASSED [ 39%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_existing_database_migration_preserves_run_history PASSED [ 39%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_persist_all_four_datasets PASSED [ 40%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_retrieval_by_dataset_and_identifier PASSED [ 40%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_iter_records_keyset_pagination PASSED [ 40%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_storage_idempotent_persistence PASSED [ 41%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_same_identifier_in_different_datasets PASSED [ 41%]
+tests/test_destination_and_transfer.py::TestGenericDestinationStorage::test_save_and_retrieve_quarantined_records PASSED [ 41%]
+tests/test_destination_and_transfer.py::TestDestinationReceiverAPI::test_destination_api_home PASSED [ 42%]
+tests/test_destination_and_transfer.py::TestDestinationReceiverAPI::test_destination_api_health PASSED [ 42%]
+tests/test_destination_and_transfer.py::TestDestinationReceiverAPI::test_receive_batch_success PASSED [ 42%]
+tests/test_destination_and_transfer.py::TestDestinationReceiverAPI::test_receive_batch_nonexistent_run_404 PASSED [ 43%]
+tests/test_destination_and_transfer.py::TestDestinationReceiverAPI::test_receive_batch_dataset_mismatch_400 PASSED [ 43%]
+tests/test_destination_and_transfer.py::TestTransferCoordinator::test_execute_transfer_with_temporary_csv PASSED [ 43%]
+tests/test_destination_and_transfer.py::TestTransferCoordinator::test_destination_response_validation_catches_mismatch PASSED [ 44%]
+tests/test_failure_analysis.py::test_quality_profiler_clean_records PASSED [ 44%]
+tests/test_failure_analysis.py::test_quality_profiler_null_inflation PASSED [ 44%]
+tests/test_failure_analysis.py::test_quality_profiler_catches_invalid_hospital_values PASSED [ 45%]
+tests/test_failure_analysis.py::test_aadhaar_enrolment_clean_records PASSED [ 45%]
+tests/test_failure_analysis.py::test_aadhaar_enrolment_duplicate_identifiers PASSED [ 45%]
+tests/test_failure_analysis.py::test_aadhaar_enrolment_negative_values PASSED [ 46%]
+tests/test_failure_analysis.py::test_aadhaar_enrolment_missing_required_field PASSED [ 46%]
+tests/test_failure_analysis.py::test_aadhaar_demographic_clean_records PASSED [ 46%]
+tests/test_failure_analysis.py::test_aadhaar_demographic_invalid_date PASSED [ 47%]
+tests/test_failure_analysis.py::test_aadhaar_demographic_missing_identifier PASSED [ 47%]
+tests/test_failure_analysis.py::test_commodity_stock_clean_records PASSED [ 47%]
+tests/test_failure_analysis.py::test_commodity_stock_string_identifier_duplicate PASSED [ 48%]
+tests/test_failure_analysis.py::test_commodity_stock_negative_values PASSED [ 48%]
+tests/test_failure_analysis.py::test_dataset_baseline_isolation PASSED   [ 48%]
+tests/test_failure_analysis.py::test_record_count_deficit PASSED         [ 49%]
+tests/test_failure_analysis.py::test_obsolete_canonical_hospital_rejected PASSED [ 49%]
+tests/test_failure_analysis.py::test_empty_dataset_safe_handling PASSED  [ 50%]
+tests/test_failure_analysis.py::test_severity_classification PASSED      [ 50%]
+tests/test_failure_analysis.py::test_progression_escalating_failure PASSED [ 50%]
+tests/test_failure_analysis.py::test_progression_transient_hiccup PASSED [ 51%]
+tests/test_failure_analysis.py::test_root_cause_extraction_truncation PASSED [ 51%]
+tests/test_failure_analysis.py::test_root_cause_transport_drop PASSED    [ 51%]
+tests/test_failure_analysis.py::test_root_cause_clean_run PASSED         [ 52%]
+tests/test_failure_injection_and_reconciliation.py::test_injector_clean_mode PASSED [ 52%]
+tests/test_failure_injection_and_reconciliation.py::test_injector_truncation_loss PASSED [ 52%]
+tests/test_failure_injection_and_reconciliation.py::test_injector_attribute_nullification PASSED [ 53%]
+tests/test_failure_injection_and_reconciliation.py::test_injector_duplicate_injection PASSED [ 53%]
+tests/test_failure_injection_and_reconciliation.py::test_injector_geographic_dropout PASSED [ 53%]
+tests/test_failure_injection_and_reconciliation.py::test_reconciliation_empty_dataset_safe_handling PASSED [ 54%]
+tests/test_failure_injection_and_reconciliation.py::test_reconciliation_detects_silent_loss PASSED [ 54%]
+tests/test_failure_injection_and_reconciliation.py::test_reconciliation_clean_pipeline PASSED [ 54%]
+tests/test_forecasting.py::TestInsufficientData::test_zero_runs PASSED   [ 55%]
+tests/test_forecasting.py::TestInsufficientData::test_one_run PASSED     [ 55%]
+tests/test_forecasting.py::TestInsufficientData::test_exactly_min_minus_one PASSED [ 55%]
+tests/test_forecasting.py::TestInsufficientData::test_limitation_note_present PASSED [ 56%]
+tests/test_forecasting.py::TestStableHealthy::test_all_zeros PASSED      [ 56%]
+tests/test_forecasting.py::TestStableHealthy::test_no_breach_predicted PASSED [ 56%]
+tests/test_forecasting.py::TestStableHealthy::test_forecasted_values_are_zeros PASSED [ 57%]
+tests/test_forecasting.py::TestAlreadyBreached::test_status_is_already_breached PASSED [ 57%]
+tests/test_forecasting.py::TestAlreadyBreached::test_all_thresholds_marked_breached PASSED [ 57%]
+tests/test_forecasting.py::TestAlreadyBreached::test_narrative_mentions_critical PASSED [ 58%]
+tests/test_forecasting.py::TestBaselineSelection::test_linear_series_selects_winner PASSED [ 58%]
+tests/test_forecasting.py::TestBaselineSelection::test_eval_metrics_present PASSED [ 58%]
+tests/test_forecasting.py::TestBaselineSelection::test_eval_metrics_non_negative PASSED [ 59%]
+tests/test_forecasting.py::TestBaselineSelection::test_train_test_split_sizes PASSED [ 59%]
+tests/test_forecasting.py::TestHoltSelection::test_accelerating_series PASSED [ 59%]
+tests/test_forecasting.py::TestBreachDetection::test_within_horizon_detected PASSED [ 60%]
+tests/test_forecasting.py::TestBreachDetection::test_breach_step_is_positive_int PASSED [ 60%]
+tests/test_forecasting.py::TestBreachDetection::test_lower_threshold_breached_before_higher PASSED [ 60%]
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach PASSED [ 61%]
+tests/test_forecasting.py::TestForecastedSeriesLength::test_horizon_length PASSED [ 61%]
+tests/test_forecasting.py::TestForecastedSeriesLength::test_forecasted_values_non_negative PASSED [ 61%]
+tests/test_forecasting.py::TestForecastFromSeries::test_mismatched_lengths_raise PASSED [ 62%]
+tests/test_forecasting.py::TestForecastFromSeries::test_valid_external_series PASSED [ 62%]
+tests/test_forecasting.py::TestRunMetricsLoader::test_loader_filters_initiated_runs PASSED [ 62%]
+tests/test_forecasting.py::TestRunMetricsLoader::test_loader_loss_rate_calculation PASSED [ 63%]
+tests/test_forecasting.py::TestMathHelpers::test_linear_fit_perfect PASSED [ 63%]
+tests/test_forecasting.py::TestMathHelpers::test_linear_fit_flat PASSED  [ 63%]
+tests/test_forecasting.py::TestMathHelpers::test_rmse_perfect PASSED     [ 64%]
+tests/test_forecasting.py::TestMathHelpers::test_mae_perfect PASSED      [ 64%]
+tests/test_forecasting.py::TestMathHelpers::test_rmse_known_value PASSED [ 64%]
+tests/test_forecasting.py::TestMathHelpers::test_holt_fit_flat_series PASSED [ 65%]
+tests/test_forecasting.py::TestMathHelpers::test_holt_predict_non_negative PASSED [ 65%]
+tests/test_forecasting.py::TestMathHelpers::test_holt_predict_length PASSED [ 65%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_dataset_specific_history_isolation PASSED [ 66%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_obsolete_canonical_hospital_rejected PASSED [ 66%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_real_dqi_profile_preferred_and_proxy_labeled PASSED [ 67%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_winning_model_refitted_on_full_series PASSED [ 67%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_recovering_loss_trend_no_false_critical_breach PASSED [ 67%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_threshold_policy_alignment_with_severity PASSED [ 68%]
+tests/test_forecasting.py::TestDatasetIsolationAndCorrections::test_controlled_threshold_breach_validation PASSED [ 68%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_clean_pipeline_low_source_dqi_not_classified_critical[55.24] PASSED [ 68%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_clean_pipeline_low_source_dqi_not_classified_critical[81.83] PASSED [ 69%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_clean_pipeline_low_source_dqi_not_classified_critical[83.43] PASSED [ 69%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical PASSED [ 69%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_sqlite_loader_preserves_both_source_and_pipeline_dqi PASSED [ 70%]
+tests/test_forecasting.py::TestResearchValidityRefinements::test_five_percent_initial_critical_vs_ten_percent_escalation_wording PASSED [ 70%]
+tests/test_forecasting.py::TestForecastPersistenceAndUncertainty::test_forecast_uncertainty_bounds_and_history_outcome_comparison PASSED [ 70%]
+tests/test_forecasting.py::TestForecastPersistenceAndUncertainty::test_pessimistic_only_crossing_and_calendar_interval_guards PASSED [ 71%]
+tests/test_interoperability.py::test_csv_connector_manifest PASSED       [ 71%]
+tests/test_interoperability.py::test_csv_connector_slicing PASSED        [ 71%]
+tests/test_interoperability.py::test_csv_connector_get_by_id PASSED      [ 72%]
+tests/test_interoperability.py::test_simulated_connector PASSED          [ 72%]
+tests/test_interoperability.py::test_schema_mapper_raw_fields PASSED     [ 72%]
+tests/test_interoperability.py::test_validator_accepts_valid_record PASSED [ 73%]
+tests/test_interoperability.py::test_validator_quarantines_negative_numeric PASSED [ 73%]
+tests/test_interoperability.py::test_validator_quarantines_invalid_coordinates PASSED [ 73%]
+tests/test_interoperability.py::test_transformation_pipeline_batch PASSED [ 74%]
+tests/test_interoperability.py::test_api_home_and_health PASSED          [ 74%]
+tests/test_interoperability.py::test_api_manifest_endpoint PASSED        [ 74%]
+tests/test_interoperability.py::test_api_records_pagination PASSED       [ 75%]
+tests/test_interoperability.py::test_api_validate_endpoint PASSED        [ 75%]
+tests/test_interoperability.py::test_api_transformation_pipeline_execution PASSED [ 75%]
+tests/test_lineage.py::TestLineageGraphStructure::test_default_graph_initialization PASSED [ 76%]
+tests/test_lineage.py::TestLineageGraphStructure::test_all_node_types_represented PASSED [ 76%]
+tests/test_lineage.py::TestLineageGraphStructure::test_graph_is_acyclic PASSED [ 76%]
+tests/test_lineage.py::TestLineageGraphStructure::test_cycle_detection PASSED [ 77%]
+tests/test_lineage.py::TestLineageGraphStructure::test_add_edge_unknown_source_raises PASSED [ 77%]
+tests/test_lineage.py::TestLineageGraphStructure::test_add_edge_unknown_target_raises PASSED [ 77%]
+tests/test_lineage.py::TestLineageTraversals::test_upstream_traversal_from_destination PASSED [ 78%]
+tests/test_lineage.py::TestLineageTraversals::test_downstream_traversal_from_source PASSED [ 78%]
+tests/test_lineage.py::TestLineageTraversals::test_downstream_from_coordinates PASSED [ 78%]
+tests/test_lineage.py::TestLineageTraversals::test_trace_attribute_lineage_valid PASSED [ 79%]
+tests/test_lineage.py::TestLineageTraversals::test_trace_attribute_lineage_unknown_raises PASSED [ 79%]
+tests/test_lineage.py::TestLineageTraversals::test_find_all_paths PASSED [ 79%]
+tests/test_lineage.py::TestLineageTraversals::test_to_mermaid_export PASSED [ 80%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_clean_pipeline_has_no_impact PASSED [ 80%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_coordinate_corruption_impacts_emergency_dispatch PASSED [ 80%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_bed_capacity_corruption_impacts_insurance_and_hmis PASSED [ 81%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_potential_vs_confirmed_scope PASSED [ 81%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_catastrophic_loss_blast_radius PASSED [ 81%]
+tests/test_lineage.py::TestDownstreamImpactAssessment::test_affected_districts_formatting PASSED [ 82%]
+tests/test_lineage.py::TestStorageIntegration::test_evaluate_from_real_storage_run PASSED [ 82%]
+tests/test_lineage.py::TestStorageIntegration::test_evaluate_from_clean_storage_run PASSED [ 82%]
+tests/test_lineage.py::TestStorageIntegration::test_evaluate_from_unknown_run_raises PASSED [ 83%]
+tests/test_lineage.py::TestFourIndependentLineageGraphs::test_four_independent_disjoint_graphs PASSED [ 83%]
+tests/test_lineage.py::TestFourIndependentLineageGraphs::test_consumers_configured_only_for_hospital_directory PASSED [ 84%]
+tests/test_lineage.py::TestFourIndependentLineageGraphs::test_aadhaar_schemas_differ_and_rejects_obsolete_hospital_name PASSED [ 84%]
+tests/test_lineage.py::TestFourIndependentLineageGraphs::test_all_canonical_fields_trace_cleanly_without_cross_contamination PASSED [ 84%]
+tests/test_lineage.py::TestFourIndependentLineageGraphs::test_topological_sort_rejects_cycle PASSED [ 85%]
+tests/test_lineage.py::TestCorrectedDownstreamImpactAndExplainer::test_no_double_counting_of_quarantined_and_missing_records PASSED [ 85%]
+tests/test_lineage.py::TestCorrectedDownstreamImpactAndExplainer::test_unrelated_consumers_not_impacted_by_field_only_defect PASSED [ 85%]
+tests/test_lineage.py::TestCorrectedDownstreamImpactAndExplainer::test_non_hospital_run_impact_has_zero_consumers PASSED [ 86%]
+tests/test_lineage.py::TestCorrectedDownstreamImpactAndExplainer::test_ai_explainer_honest_missing_telemetry_and_dataset_scoping PASSED [ 86%]
+tests/test_raw_source_connectors.py::TestRawCSVConnectors::test_raw_hospital_connector_case_insensitive_sr_no_and_cursor_safety PASSED [ 86%]
+tests/test_raw_source_connectors.py::TestBackupAndLegacyHospitalMigration::test_backup_and_legacy_hospital_migration_on_isolated_db PASSED [ 87%]
+tests/test_schema_mapping_and_validation.py::TestSchemaRegistry::test_registry_resolves_all_four_datasets PASSED [ 87%]
+tests/test_schema_mapping_and_validation.py::TestSchemaRegistry::test_obsolete_canonical_hospital_rejected PASSED [ 87%]
+tests/test_schema_mapping_and_validation.py::TestSchemaRegistry::test_unknown_dataset_raises PASSED [ 88%]
+tests/test_schema_mapping_and_validation.py::TestHospitalSchema::test_valid_hospital_record PASSED [ 88%]
+tests/test_schema_mapping_and_validation.py::TestHospitalSchema::test_hospital_missing_required_entity_name PASSED [ 88%]
+tests/test_schema_mapping_and_validation.py::TestHospitalSchema::test_hospital_negative_beds_rejected PASSED [ 89%]
+tests/test_schema_mapping_and_validation.py::TestHospitalSchema::test_hospital_invalid_coordinates_rejected PASSED [ 89%]
+tests/test_schema_mapping_and_validation.py::TestAadhaarEnrolmentSchema::test_valid_enrolment_record PASSED [ 89%]
+tests/test_schema_mapping_and_validation.py::TestAadhaarEnrolmentSchema::test_enrolment_invalid_date_format_rejected PASSED [ 90%]
+tests/test_schema_mapping_and_validation.py::TestAadhaarEnrolmentSchema::test_enrolment_negative_counts_rejected PASSED [ 90%]
+tests/test_schema_mapping_and_validation.py::TestAadhaarDemographicSchema::test_valid_demographic_record PASSED [ 90%]
+tests/test_schema_mapping_and_validation.py::TestAadhaarDemographicSchema::test_demographic_missing_state_rejected PASSED [ 91%]
+tests/test_schema_mapping_and_validation.py::TestCommodityStockSchema::test_valid_commodity_record_with_string_id PASSED [ 91%]
+tests/test_schema_mapping_and_validation.py::TestCommodityStockSchema::test_commodity_negative_stock_rejected PASSED [ 91%]
+tests/test_schema_mapping_and_validation.py::TestCommodityStockSchema::test_commodity_missing_commodity_name_rejected PASSED [ 92%]
+tests/test_schema_mapping_and_validation.py::TestSchemaMapper::test_raw_hospital_mapping PASSED [ 92%]
+tests/test_schema_mapping_and_validation.py::TestSchemaMapper::test_identity_mapping_for_commodity_stock PASSED [ 92%]
+tests/test_schema_mapping_and_validation.py::TestSchemaMapper::test_value_normalization PASSED [ 93%]
+tests/test_schema_mapping_and_validation.py::TestCanonicalValidator::test_validator_accepts_valid_commodity PASSED [ 93%]
+tests/test_schema_mapping_and_validation.py::TestCanonicalValidator::test_validator_quarantines_missing_identifier PASSED [ 93%]
+tests/test_schema_mapping_and_validation.py::TestCanonicalValidator::test_validator_quarantines_negative_numeric PASSED [ 94%]
+tests/test_schema_mapping_and_validation.py::TestCanonicalValidator::test_batch_validation_report_generation PASSED [ 94%]
+tests/test_stage_quality_tracker.py::test_null_transitions_preexisting_vs_extraction_vs_transformation PASSED [ 94%]
+tests/test_stage_quality_tracker.py::test_source_null_remains_null_through_all_stages_preexisting_only PASSED [ 95%]
+tests/test_stage_quality_tracker.py::test_tracker_does_not_store_raw_sensitive_values PASSED [ 95%]
+tests/test_stage_quality_tracker.py::test_source_duplicate_is_preexisting_not_newly_introduced PASSED [ 95%]
+tests/test_stage_quality_tracker.py::test_transformation_duplicate_attributed_to_transformed PASSED [ 96%]
+tests/test_stage_quality_tracker.py::test_transaction_duplicate_attributed_to_sent PASSED [ 96%]
+tests/test_stage_quality_tracker.py::test_persistence_duplicate_attributed_to_persisted PASSED [ 96%]
+tests/test_stage_quality_tracker.py::test_cross_batch_duplicates_detected_globally PASSED [ 97%]
+tests/test_stage_quality_tracker.py::test_quarantined_records_are_not_classified_as_silent_loss PASSED [ 97%]
+tests/test_stage_quality_tracker.py::test_pre_existing_error_sentinel_not_counted_as_new_nullification PASSED [ 97%]
+tests/test_stage_quality_tracker.py::test_genuine_nullification_still_detected_after_sentinel_fix PASSED [ 98%]
+tests/test_volume_completeness.py::TestVolumeCompletenessAcceptance::test_a_explicit_partial_transfer_full_selected_persisted PASSED [ 98%]
+tests/test_volume_completeness.py::TestVolumeCompletenessAcceptance::test_b_partial_transfer_with_missing_records PASSED [ 98%]
+tests/test_volume_completeness.py::TestVolumeCompletenessAcceptance::test_c_full_transfer_with_silent_loss_not_treated_as_partial PASSED [ 99%]
+tests/test_volume_completeness.py::TestVolumeCompletenessAcceptance::test_d_dqi_weights_unchanged PASSED [ 99%]
+tests/test_volume_completeness.py::TestVolumeCompletenessAcceptance::test_transfer_coordinator_passes_selected_expected_count_for_partial_transfer PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\main.py:50
+  D:\Data_pipeline_failure\backend\main.py:50: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+.venv\Lib\site-packages\fastapi\applications.py:4723
+.venv\Lib\site-packages\fastapi\applications.py:4723
+.venv\Lib\site-packages\fastapi\applications.py:4723
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\fastapi\applications.py:4723: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+destination\api.py:51
+  D:\Data_pipeline_failure\destination\api.py:51: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+interoperability\api.py:194
+  D:\Data_pipeline_failure\interoperability\api.py:194: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/test_dataset_connectors.py::TestHospitalConnector::test_hospital_manifest
+tests/test_dataset_connectors.py::TestAadhaarEnrolmentConnector::test_aadhaar_enrolment_manifest
+tests/test_dataset_connectors.py::TestAadhaarDemographicConnector::test_aadhaar_demographic_manifest
+tests/test_dataset_connectors.py::TestCommodityStockConnector::test_commodity_stock_manifest
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\_pytest\fixtures.py:1313: PytestRemovedIn10Warning: Class-scoped fixture defined as instance method is deprecated.
+  Instance attributes set in this fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use @classmethod decorator and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+tests/test_failure_analysis.py::test_aadhaar_demographic_invalid_date
+  D:\Data_pipeline_failure\failure_detector\quality_checks.py:1128: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+    parsed = pd.to_datetime(
+
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1380: RuntimeWarning: divide by zero encountered in log
+    aic = self.nobs * np.log(sse / self.nobs) + k * 2
+
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1386: RuntimeWarning: invalid value encountered in scalar add
+    aicc = aic + aicc_penalty
+
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestNoBreachFlatLow::test_flat_low_no_breach
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+tests/test_forecasting.py::TestResearchValidityRefinements::test_pipeline_induced_dqi_degradation_triggers_critical
+  D:\Data_pipeline_failure\.venv\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1387: RuntimeWarning: divide by zero encountered in log
+    bic = self.nobs * np.log(sse / self.nobs) + k * np.log(self.nobs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 294 passed, 34 warnings in 38.09s ======================
